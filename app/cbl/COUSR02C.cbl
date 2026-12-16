@@ -7,18 +7,16 @@
       * Copyright Amazon.com, Inc. or its affiliates.                   
       * All Rights Reserved.                                            
       *                                                                 
-      * Licensed under the Apache License, Version 2.0 (the "License"). 
-      * You may not use this file except in compliance with the License.
+      * Licensed under the Apache License, Version 2.0 (the \"License\"). \n      * You may not use this file except in compliance with the License.
       * You may obtain a copy of the License at                         
       *                                                                 
       *    http://www.apache.org/licenses/LICENSE-2.0                   
       *                                                                 
       * Unless required by applicable law or agreed to in writing,      
       * software distributed under the License is distributed on an     
-      * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,    
+      * \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,    
       * either express or implied. See the License for the specific     
-      * language governing permissions and limitations under the License
-      ****************************************************************** 
+      * language governing permissions and limitations under the License\n      ****************************************************************** 
        IDENTIFICATION DIVISION.
        PROGRAM-ID. COUSR02C.
        AUTHOR.     AWS.
@@ -176,6 +174,13 @@
       *----------------------------------------------------------------*
        UPDATE-USER-INFO.
 
+           IF CDEMO-USER-TYPE NOT = 'A'
+               MOVE 'Y' TO WS-ERR-FLG
+               MOVE 'Unauthorized: Admin privileges required.' TO WS-MESSAGE
+               PERFORM SEND-USRUPD-SCREEN
+               GO TO END-UPDATE-USER-INFO
+           END-IF.
+
            EVALUATE TRUE
                WHEN USRIDINI OF COUSR2AI = SPACES OR LOW-VALUES
                    MOVE 'Y'     TO WS-ERR-FLG
@@ -243,6 +248,8 @@
                END-IF
 
            END-IF.
+
+       END-UPDATE-USER-INFO. EXIT.
 
       *----------------------------------------------------------------*
       *                      RETURN-TO-PREV-SCREEN
@@ -411,4 +418,4 @@
                                    WS-MESSAGE.
       *
       * Ver: CardDemo_v1.0-15-g27d6c6f-68 Date: 2022-07-19 23:12:34 CDT
-      *
+      *\n
