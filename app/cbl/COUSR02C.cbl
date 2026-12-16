@@ -176,6 +176,14 @@
       *----------------------------------------------------------------*
        UPDATE-USER-INFO.
 
+           IF CDEMO-USER-TYPE NOT = 'A'
+               MOVE 'Y'     TO WS-ERR-FLG
+               MOVE 'User not authorized to update user info.' TO
+                               WS-MESSAGE
+               PERFORM SEND-USRUPD-SCREEN
+               EXIT PARAGRAPH
+           END-IF.
+
            EVALUATE TRUE
                WHEN USRIDINI OF COUSR2AI = SPACES OR LOW-VALUES
                    MOVE 'Y'     TO WS-ERR-FLG
